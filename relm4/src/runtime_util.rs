@@ -18,7 +18,7 @@ static SHUTDOWN_SENDERS: Lazy<Mutex<Vec<mpsc::Sender<()>>>> = Lazy::new(Mutex::d
 /// On application shutdown, components won't trigger their shutdown
 /// method automatically, so we make sure they are shutdown by sending
 /// a shutdown message to all components.
-pub(crate) fn shutdown_all() {
+pub fn shutdown_all() {
     let mut guard = SHUTDOWN_SENDERS.lock().unwrap();
     for sender in guard.drain(..) {
         sender.blocking_send(()).ok();

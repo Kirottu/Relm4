@@ -34,8 +34,8 @@
 mod app;
 mod channel;
 mod extensions;
-pub(crate) mod late_initialization;
-mod runtime_util;
+mod late_initialization;
+pub mod runtime_util;
 
 pub mod abstractions;
 pub mod actions;
